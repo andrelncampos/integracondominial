@@ -1,0 +1,66 @@
+---
+import { MessageCircle, Phone } from 'lucide-react';
+import Icon from '@/components/ui/Icon.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import { business } from '@/config/business';
+import { phoneHref, whatsAppUrlFor, type WhatsAppContext } from '@/lib/whatsapp';
+
+interface Props {
+  title?: string;
+  description?: string;
+  context?: WhatsAppContext;
+}
+
+const {
+  title = 'Vamos conversar sobre o seu condomínio?',
+  description = 'Conte o momento do seu condomínio pelo WhatsApp comercial. A partir dessa conversa, a Íntegra entende a demanda e apresenta uma proposta personalizada, sem compromisso.',
+  context = 'home',
+} = Astro.props;
+
+const whatsappUrl = whatsAppUrlFor(context);
+---
+
+<section class="on-dark relative overflow-hidden py-section">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_55%_at_18%_18%,rgba(36,80,111,0.5),transparent_70%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-page relative">
+    <div class="max-w-2xl">
+      <p class="eyebrow flex items-center gap-3 text-accent-text">
+        <span class="rule-accent" aria-hidden="true"></span>
+        Fale com a Íntegra
+      </p>
+
+      <h2 class="mt-5 text-h2 text-foreground">{title}</h2>
+      <p class="mt-5 text-lead text-muted-foreground">{description}</p>
+
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <ButtonLink
+          href={whatsappUrl}
+          variant="accent"
+          size="lg"
+          external
+          analyticsEvent="whatsapp_cta_click"
+          analyticsContext="cta_section"
+        >
+          <Icon icon={MessageCircle} class="size-4" />
+          Falar com a Íntegra no WhatsApp
+        </ButtonLink>
+        <a
+          href={phoneHref}
+          class="inline-flex items-center gap-2 text-sm font-semibold text-foreground underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+        >
+          <Icon icon={Phone} class="size-4 text-accent-text" />
+          {business.contact.phoneDisplay}
+        </a>
+      </div>
+
+      <p class="mt-6 text-sm text-muted-foreground">
+        Atendimento em {business.location.serviceAreaLabel}.
+      </p>
+    </div>
+  </div>
+</section>

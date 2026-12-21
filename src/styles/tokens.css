@@ -1,0 +1,95 @@
+/*
+ * Design tokens da Íntegra Gestão Condominial.
+ *
+ * Este arquivo define a PALETA BRUTA e as escalas (tipografia, espaçamento,
+ * raios, sombras). O mapeamento semântico (background, foreground, primary...)
+ * vive em global.css, na camada `@theme inline`.
+ *
+ * Regra de contraste: prata (#D9DADD) e champanhe (#B49A78) NÃO são usados
+ * como cor de texto pequeno sobre fundo claro. Sobre fundo azul-marinho,
+ * o champanhe atinge contraste suficiente para textos e detalhes.
+ */
+
+@theme {
+  /* ── Paleta da marca ─────────────────────────────────────────────── */
+  --color-navy-950: #061420;
+  --color-navy-900: #081c30;
+  --color-navy-800: #0c2842;
+  --color-navy-700: #173b57;
+  --color-navy-600: #24506f;
+  --color-navy-100: #e8eef4;
+
+  --color-silver-400: #b9bdc3;
+  --color-silver-300: #d9dadd;
+  --color-silver-200: #e6e7e9;
+  --color-silver-100: #f0f1f2;
+
+  --color-champagne-700: #7d684e;
+  --color-champagne-600: #9a8163;
+  --color-champagne-500: #b49a78;
+  --color-champagne-200: #e3d6c3;
+  --color-champagne-100: #f4eee5;
+
+  --color-graphite-800: #1a252e;
+  --color-graphite-700: #24313b;
+  --color-graphite-500: #4c5b67;
+  --color-graphite-400: #6b7883;
+
+  --color-paper: #f7f7f5;
+  --color-white: #ffffff;
+
+  /* ── Tipografia ──────────────────────────────────────────────────── */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Newsreader Variable', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+
+  --text-display: clamp(2.5rem, 1.45rem + 4.4vw, 4.75rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.022em;
+
+  --text-h1: clamp(2.25rem, 1.5rem + 3.1vw, 3.75rem);
+  --text-h1--line-height: 1.07;
+  --text-h1--letter-spacing: -0.018em;
+
+  --text-h2: clamp(1.875rem, 1.35rem + 2.1vw, 2.75rem);
+  --text-h2--line-height: 1.13;
+  --text-h2--letter-spacing: -0.014em;
+
+  --text-h3: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+  --text-h3--line-height: 1.22;
+  --text-h3--letter-spacing: -0.008em;
+
+  --text-lead: clamp(1.075rem, 1.02rem + 0.35vw, 1.3rem);
+  --text-lead--line-height: 1.62;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.2em;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+
+  /* ── Espaçamento e layout ────────────────────────────────────────── */
+  --spacing-section: clamp(4.5rem, 3rem + 5.5vw, 8rem);
+  --spacing-section-sm: clamp(3rem, 2rem + 3.5vw, 5rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+
+  --container-content: 44rem;
+  --container-page: 72rem;
+  --container-wide: 82rem;
+
+  /* ── Raios ───────────────────────────────────────────────────────── */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* ── Sombras ─────────────────────────────────────────────────────── */
+  --shadow-soft: 0 1px 2px rgb(12 40 66 / 0.04), 0 10px 28px -16px rgb(12 40 66 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(12 40 66 / 0.05), 0 20px 44px -20px rgb(12 40 66 / 0.28);
+
+  /* ── Movimento ───────────────────────────────────────────────────── */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 180ms;
+}

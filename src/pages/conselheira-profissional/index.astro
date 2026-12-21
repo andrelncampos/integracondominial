@@ -1,0 +1,189 @@
+---
+import { MessageCircle } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import ProfessionalCard from '@/components/sections/ProfessionalCard.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import CtaSection from '@/components/sections/CtaSection.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import { business } from '@/config/business';
+import { conselheiraFaqs } from '@/content/faqs';
+import { whatsAppUrlFor } from '@/lib/whatsapp';
+import {
+  breadcrumbNode,
+  buildGraph,
+  organizationNode,
+  personNode,
+  schemaIds,
+  serviceNode,
+  webPageNode,
+  websiteNode,
+} from '@/lib/schema';
+
+const path = '/conselheira-profissional/';
+const title = 'Conselheira profissional em Teresópolis | Íntegra Gestão Condominial';
+const description =
+  'Entenda o papel da conselheira profissional na governança do condomínio e conheça a atuação de Rosana Rebello na Íntegra Gestão Condominial, em Teresópolis, RJ.';
+
+const breadcrumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Conselheira profissional', path },
+];
+
+const rosana = business.professionals[1];
+const whatsappUrl = whatsAppUrlFor('conselheira');
+
+const signs = [
+  'O conselho precisa de mais tempo e atenção para acompanhar a gestão.',
+  'As decisões colegiadas pedem uma organização maior de documentos e pautas.',
+  'O condomínio busca uma governança mais clara, com papéis bem definidos.',
+  'A assembleia quer fortalecer o acompanhamento das contas e dos contratos.',
+];
+
+const jsonLd = buildGraph([
+  organizationNode(),
+  websiteNode(),
+  personNode(rosana),
+  webPageNode({ path, name: title, description }),
+  breadcrumbNode(breadcrumbs),
+  serviceNode({
+    path,
+    name: 'Conselheira profissional',
+    serviceType: 'Conselheira profissional',
+    description:
+      'Atuação de conselheira profissional junto à governança de condomínios em Teresópolis, RJ.',
+    providerId: schemaIds.rosana,
+  }),
+]);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  jsonLd={jsonLd}
+  whatsappContext="conselheira"
+>
+  <PageHeader
+    eyebrow="Conselheira profissional"
+    title="Conselheira profissional: apoio à governança do condomínio"
+    description="Uma governança condominial mais atenta às decisões colegiadas e ao interesse coletivo, com papéis claros e escopo definido junto ao condomínio."
+    breadcrumbs={breadcrumbs}
+  >
+    <Fragment slot="actions">
+      <ButtonLink
+        href={whatsappUrl}
+        variant="primary"
+        size="lg"
+        external
+        analyticsEvent="whatsapp_cta_click"
+        analyticsContext="page_header"
+      >
+        <Icon icon={MessageCircle} class="size-4" />
+        Conversar sobre meu condomínio
+      </ButtonLink>
+      <ButtonLink href="/sindico-profissional/" variant="outline" size="lg">
+        Conhecer a sindicatura profissional
+      </ButtonLink>
+    </Fragment>
+  </PageHeader>
+
+  <section class="py-section">
+    <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="prose-editorial min-w-0 lg:col-span-7">
+        <h2>O papel do conselho na governança condominial</h2>
+        <p>
+          O conselho — fiscal ou consultivo — acompanha a gestão e representa os interesses dos
+          condôminos nas matérias que a convenção e a assembleia lhe atribuem. É um trabalho de
+          atenção, análise e diálogo com o síndico e com os moradores.
+        </p>
+
+        <h2>O que é uma conselheira profissional</h2>
+        <p>
+          A conselheira profissional exerce esse papel com dedicação e método, dentro das atribuições
+          definidas pela convenção, pelo regimento e pela assembleia. As atividades variam conforme a
+          estrutura de governança de cada condomínio — por isso, o escopo é sempre conversado antes
+          de qualquer proposta.
+        </p>
+
+        <h2>Quando um condomínio pode considerar essa atuação</h2>
+        <p>
+          Assim como na sindicatura, não existe uma regra única. Estes são sinais de que pode valer a
+          pena uma conversa:
+        </p>
+        <ul>
+          {
+            signs.map((sign) => (
+              <li>{sign}</li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <aside class="min-w-0 lg:col-span-5">
+        <div class="space-y-6 lg:sticky lg:top-28">
+          <ProfessionalCard professional={rosana} />
+
+          <div class="rounded-lg border border-border bg-surface p-6">
+            <h2 class="text-xl font-medium text-foreground">
+              Converse sobre a governança do seu condomínio
+            </h2>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
+              As atribuições são definidas junto ao condomínio, conforme a convenção e a estrutura de
+              governança existente.
+            </p>
+            <ButtonLink
+              href={whatsappUrl}
+              variant="primary"
+              size="md"
+              external
+              class="mt-5 w-full"
+              analyticsEvent="whatsapp_cta_click"
+              analyticsContext="sidebar"
+            >
+              <Icon icon={MessageCircle} class="size-4" />
+              Falar com a Íntegra
+            </ButtonLink>
+            <p class="mt-3 text-center text-xs text-muted-foreground">
+              {business.contact.phoneDisplay}
+            </p>
+            <p class="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
+              Conheça também a
+              <a href="/sindico-profissional/" class="link-editorial font-medium text-foreground">
+                sindicatura profissional
+              </a>
+              da Íntegra.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface py-section">
+    <div class="container-page max-w-3xl">
+      <div class="rounded-lg border border-champagne-500/60 bg-champagne-100/60 p-6 sm:p-8">
+        <h2 class="text-h3 text-foreground">Escopo definido com o condomínio</h2>
+        <p class="mt-3 text-[1.0625rem] leading-relaxed text-foreground">
+          O escopo da atuação de conselheira profissional é definido junto ao condomínio, conforme a
+          convenção, o regimento e a estrutura de governança existente. A conselheira profissional
+          não substitui o conselho eleito nem assume funções de administradora, contadora, advogada
+          ou síndica.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    items={conselheiraFaqs}
+    eyebrow="Dúvidas"
+    title="Perguntas frequentes sobre a conselheira profissional"
+  />
+
+  <CtaSection
+    context="conselheira"
+    title="Quer entender como essa atuação se aplica ao seu condomínio?"
+    description="Converse com a Íntegra pelo WhatsApp comercial. A empresa escuta a realidade do condomínio e explica o que faz sentido — sem presumir atribuições."
+  />
+</BaseLayout>

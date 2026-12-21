@@ -1,0 +1,19 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import ProfessionalCard from './ProfessionalCard.astro';
+import { business } from '@/config/business';
+---
+
+<section class="border-t border-border bg-surface py-section">
+  <div class="container-page">
+    <SectionHeader
+      eyebrow="Quem está à frente"
+      title="Duas frentes, uma mesma responsabilidade"
+      description="A Íntegra reúne um síndico profissional e uma conselheira profissional atuando de forma complementar, cada um com responsabilidades definidas."
+    />
+
+    <div class="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
+      {business.professionals.map((professional) => <ProfessionalCard professional={professional} />)}
+    </div>
+  </div>
+</section>

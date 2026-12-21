@@ -1,0 +1,108 @@
+---
+import { ArrowUpRight, AtSign, Briefcase, MapPin, MessageCircle, Phone } from 'lucide-react';
+import Icon from '@/components/ui/Icon.astro';
+import { business } from '@/config/business';
+import { phoneHref, whatsAppUrlFor, type WhatsAppContext } from '@/lib/whatsapp';
+
+interface Props {
+  context?: WhatsAppContext;
+  showLocality?: boolean;
+}
+
+const { context = 'contato', showLocality = true } = Astro.props;
+
+const channels = [
+  {
+    label: 'WhatsApp comercial',
+    value: business.contact.phoneDisplay,
+    description: 'Canal principal para propostas e dúvidas sobre o seu condomínio.',
+    href: whatsAppUrlFor(context),
+    icon: MessageCircle,
+    external: true,
+    analyticsEvent: 'whatsapp_cta_click',
+  },
+  {
+    label: 'Telefone',
+    value: business.contact.phoneDisplay,
+    description: 'Mesmo número do WhatsApp comercial.',
+    href: phoneHref,
+    icon: Phone,
+    external: false,
+  },
+  {
+    label: 'Instagram',
+    value: business.social.instagram.handle,
+    description: 'Perfil oficial da Íntegra Gestão Condominial.',
+    href: business.social.instagram.url,
+    icon: AtSign,
+    external: true,
+    analyticsEvent: 'instagram_click',
+  },
+  {
+    label: 'LinkedIn',
+    value: 'Júlio Rebello',
+    description: business.social.linkedin.note,
+    href: business.social.linkedin.url,
+    icon: Briefcase,
+    external: true,
+  },
+  {
+    label: 'Google',
+    value: 'Perfil da Empresa e avaliações',
+    description: `Nota ${business.reputation.ratingDisplay} em ${business.reputation.reviewCount} avaliações (consulta em ${business.reputation.consultedAtDisplay}).`,
+    href: business.social.googleProfile.url,
+    icon: MapPin,
+    external: true,
+    analyticsEvent: 'google_reviews_click',
+  },
+];
+---
+
+<ul class="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+  {
+    channels.map((channel) => (
+      <li>
+        <a
+          href={channel.href}
+          target={channel.external ? '_blank' : undefined}
+          rel={channel.external ? 'noopener noreferrer' : undefined}
+          class="flex min-w-0 items-start gap-4 p-5 transition-colors hover:bg-muted/70 sm:p-6"
+          data-analytics-event={channel.analyticsEvent}
+          data-analytics-context={channel.analyticsEvent ? 'contact_channels' : undefined}
+        >
+          <span class="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-sm bg-navy-100 text-navy-800">
+            <Icon icon={channel.icon} class="size-5" />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="eyebrow block wrap-anywhere text-accent-text">{channel.label}</span>
+            <span class="mt-1 block font-medium wrap-anywhere text-foreground">{channel.value}</span>
+            <span class="mt-1 block text-sm wrap-anywhere text-muted-foreground">
+              {channel.description}
+            </span>
+            {channel.external && <span class="sr-only"> (abre em uma nova aba)</span>}
+          </span>
+          {channel.external && (
+            <Icon icon={ArrowUpRight} class="mt-1 size-4 shrink-0 text-muted-foreground" />
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+{
+  showLocality && (
+    <div class="mt-6 flex items-start gap-3 rounded-lg border border-border bg-surface p-5">
+      <Icon icon={MapPin} class="mt-0.5 size-5 shrink-0 text-accent-text" />
+      <div>
+        <p class="font-medium text-foreground">
+          Atendimento em {business.location.serviceAreaLabel}
+        </p>
+        <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+          O atendimento inicial é feito pelos canais acima. Este site não divulga endereço aberto
+          ao público.
+        </p>
+      </div>
+    </div>
+  )
+}

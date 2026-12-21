@@ -1,0 +1,148 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import { business } from '@/config/business';
+import { breadcrumbNode, buildGraph, organizationNode, webPageNode, websiteNode } from '@/lib/schema';
+
+const path = '/privacidade/';
+const title = 'Política de Privacidade | Íntegra Gestão Condominial';
+const description =
+  'Saiba como o site da Íntegra Gestão Condominial trata informações: site estático, sem cadastro, sem cookies próprios e com assistente de contato que funciona apenas no navegador.';
+
+const breadcrumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Política de Privacidade', path },
+];
+
+const updatedAt = '20/12/2026';
+
+const jsonLd = buildGraph([
+  organizationNode(),
+  websiteNode(),
+  webPageNode({ path, name: title, description }),
+  breadcrumbNode(breadcrumbs),
+]);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  jsonLd={jsonLd}
+  whatsappContext="privacidade"
+>
+  <PageHeader
+    eyebrow="Institucional"
+    title="Política de Privacidade"
+    description={`Como este site trata informações. Última atualização: ${updatedAt}.`}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="py-section">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <div class="max-w-[68ch] rounded-lg border border-border bg-surface p-6 sm:p-7">
+          <h2 class="text-h3 text-foreground">Em resumo</h2>
+          <ul class="mt-4 space-y-2 text-[1.0625rem] leading-relaxed text-foreground">
+            <li>Este é um site institucional estático, sem cadastro, login ou área administrativa.</li>
+            <li>O assistente de contato funciona apenas no seu navegador e não envia dados para servidores da Íntegra.</li>
+            <li>O site não define cookies próprios e não usa ferramentas de analytics por padrão.</li>
+            <li>
+              A origem da visita (parâmetro UTM) só personaliza a saudação do WhatsApp e não é
+              armazenada.
+            </li>
+            <li>O contato acontece por canais externos, como WhatsApp, Instagram, LinkedIn e Google.</li>
+          </ul>
+        </div>
+
+        <div class="prose-editorial mt-12">
+          <h2>Dados informados no assistente de contato</h2>
+          <p>
+            O assistente de contato da página de contato funciona exclusivamente no seu navegador. O
+            assunto, a descrição opcional e a mensagem — que você pode editar antes do envio — não
+            são enviados para servidores da Íntegra, não são armazenados e não utilizam cookies,
+            localStorage ou sessionStorage.
+          </p>
+          <p>
+            Esses dados só saem do seu dispositivo quando você clica no botão que abre o WhatsApp. A
+            partir desse momento, a conversa passa a ocorrer no WhatsApp e segue as políticas e os
+            termos daquela plataforma. O assistente não solicita documentos, dados financeiros ou
+            informações sensíveis.
+          </p>
+          <p>
+            Enquanto você digita, o texto permanece apenas na página: ele não é gravado no endereço
+            (link) do botão, de modo que ferramentas de mensuração de cliques não conseguem lê-lo.
+            A mensagem completa é montada apenas no momento em que você abre o WhatsApp.
+          </p>
+
+          <h2>Origem da visita (parâmetros UTM)</h2>
+          <p>
+            Quando o site é acessado por um link com o parâmetro <code>utm_source</code> — usado, por
+            exemplo, no perfil do Instagram ou no Perfil da Empresa no Google —, o site reconhece a
+            origem apenas entre uma lista fixa de canais (Google, Instagram, LinkedIn, Facebook,
+            WhatsApp e indicação). A origem reconhecida é usada para ajustar a saudação da mensagem
+            do WhatsApp (“conheci pelo Instagram”, por exemplo).
+          </p>
+          <p>
+            Essa leitura acontece no seu navegador, não é armazenada em cookies, localStorage ou
+            sessionStorage, não cria identificador de visitante e não altera a URL canônica da
+            página. Ao navegar para outra página do site, a origem deixa de existir. Valores fora da
+            lista são ignorados.
+          </p>
+
+          <h2>Contato por canais externos</h2>
+          <p>
+            Os botões e links deste site direcionam para plataformas de terceiros: WhatsApp,
+            Instagram, LinkedIn e Google. Ao acessá-las, você passa a estar sujeito às políticas de
+            privacidade de cada uma dessas empresas, que não são controladas pela Íntegra Gestão
+            Condominial.
+          </p>
+
+          <h2>Registros técnicos da hospedagem</h2>
+          <p>
+            Como em qualquer site, o provedor de hospedagem pode registrar dados técnicos de acesso —
+            como endereço IP, data e hora, páginas solicitadas e informações do navegador — para fins
+            de segurança, diagnóstico e funcionamento do serviço. A Íntegra não utiliza esses
+            registros para identificar visitantes nem para fins comerciais.
+          </p>
+
+          <h2>Cookies e mensuração</h2>
+          <p>
+            Este site não define cookies próprios e não utiliza ferramentas de analytics, pixels ou
+            rastreadores por padrão. Caso o Google Analytics 4 seja habilitado pelo responsável, serão
+            enviados apenas eventos semânticos de navegação — como cliques em botões de WhatsApp,
+            abertura do assistente de contato e cliques para o Google ou Instagram — acompanhados do
+            caminho da página e do componente de origem. O conteúdo da mensagem, os campos digitados
+            e quaisquer dados pessoais nunca são transmitidos ao analytics.
+          </p>
+          <p>
+            Nessa ativação, a medição automática de cliques externos do Google Analytics 4 deve
+            permanecer desligada, porque ela registra o endereço de destino do link. O texto digitado
+            no assistente também não é colocado no endereço do botão enquanto o visitante escreve.
+            Esta política será atualizada antes da ativação e, quando necessário, um mecanismo de
+            consentimento será apresentado ao visitante.
+          </p>
+
+          <h2>Dados pessoais e seus direitos</h2>
+          <p>
+            A Íntegra Gestão Condominial não mantém, neste site, cadastro de visitantes nem banco de
+            dados pessoais. Se você já conversa com a empresa por algum canal e deseja saber sobre
+            informações pessoais tratadas nessa relação, fale com a Íntegra pelo WhatsApp comercial
+            {' '}
+            <a href={business.contact.whatsappBaseUrl} target="_blank" rel="noopener noreferrer">
+              {business.contact.phoneDisplay}
+            </a>
+            . A Lei Geral de Proteção de Dados (Lei nº 13.709/2018) garante ao titular direitos como
+            confirmação de tratamento, acesso, correção e eliminação de dados pessoais.
+          </p>
+
+          <h2>Alterações nesta política</h2>
+          <p>
+            Esta política pode ser atualizada para refletir mudanças no funcionamento do site. A data
+            da última atualização é indicada no topo desta página.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

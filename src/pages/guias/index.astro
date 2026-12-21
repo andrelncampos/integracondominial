@@ -1,0 +1,93 @@
+---
+/**
+ * Índice da área editorial. Lista os guias publicados a partir de
+ * `src/content/guias.ts` — a página cresce junto com o conteúdo, sem
+ * infraestrutura adicional.
+ */
+import { ArrowUpRight } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import CtaSection from '@/components/sections/CtaSection.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { guides, guidesIndexPath } from '@/content/guias';
+import {
+  breadcrumbNode,
+  buildGraph,
+  organizationNode,
+  webPageNode,
+  websiteNode,
+} from '@/lib/schema';
+
+const path = guidesIndexPath;
+const title = 'Guias sobre gestão condominial | Íntegra Gestão Condominial';
+const description =
+  'Guias práticos da Íntegra Gestão Condominial para quem precisa decidir sobre síndico profissional, custo da contratação e troca de gestão do condomínio.';
+
+const breadcrumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Guias', path },
+];
+
+const jsonLd = buildGraph([
+  organizationNode(),
+  websiteNode(),
+  webPageNode({ path, name: title, description }),
+  breadcrumbNode(breadcrumbs),
+]);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  jsonLd={jsonLd}
+  whatsappContext="home"
+>
+  <PageHeader
+    eyebrow="Guias"
+    title="Guias sobre gestão condominial"
+    description="Conteúdo prático para quem precisa decidir sobre a contratação de um síndico profissional e sobre a organização da gestão do condomínio."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="py-section">
+    <div class="container-page">
+      <ul class="border-t border-border">
+        {
+          guides.map((guide) => (
+            <li class="border-b border-border">
+              <a
+                href={guide.path}
+                class="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 py-8"
+              >
+                <span class="min-w-0">
+                  <span class="block font-serif text-h3 text-foreground transition-colors group-hover:text-navy-700">
+                    {guide.h1}
+                  </span>
+                  <span class="mt-2 block max-w-prose text-[0.9375rem] leading-relaxed text-muted-foreground">
+                    {guide.summary}
+                  </span>
+                  <span class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-navy-800">
+                    Ler o guia
+                  </span>
+                </span>
+                <Icon
+                  icon={ArrowUpRight}
+                  class="mt-1 size-5 text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-8 max-w-prose text-sm leading-relaxed text-muted-foreground">
+        Os guias são conteúdo informativo da Íntegra Gestão Condominial e não substituem orientação
+        jurídica ou contábil individualizada. Para entender como a gestão profissional se aplica ao
+        seu condomínio, o caminho é conversar pelo WhatsApp comercial.
+      </p>
+    </div>
+  </section>
+
+  <CtaSection context="home" />
+</BaseLayout>

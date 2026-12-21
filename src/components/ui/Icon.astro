@@ -1,0 +1,17 @@
+---
+/**
+ * Renderiza um ícone Lucide como SVG estático (sem hidratação nem JavaScript).
+ * Uso: <Icon icon={ShieldCheck} class="size-5" />
+ */
+import type { LucideIcon } from 'lucide-react';
+
+interface Props {
+  icon: LucideIcon;
+  class?: string;
+  strokeWidth?: number;
+}
+
+const { icon: IconComponent, class: className = 'size-5', strokeWidth = 1.6 } = Astro.props;
+---
+
+<IconComponent className={className} strokeWidth={strokeWidth} aria-hidden="true" focusable="false" />

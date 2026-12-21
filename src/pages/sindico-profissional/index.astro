@@ -1,0 +1,396 @@
+---
+import { MessageCircle, Star } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import ProfessionalCard from '@/components/sections/ProfessionalCard.astro';
+import PhotoBand from '@/components/sections/PhotoBand.astro';
+import StepsSection from '@/components/sections/StepsSection.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import CtaSection from '@/components/sections/CtaSection.astro';
+import SectionHeader from '@/components/sections/SectionHeader.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import { business } from '@/config/business';
+import { sindicoFaqs } from '@/content/faqs';
+import { analyticsAttrs } from '@/lib/analytics';
+import { whatsAppUrlFor } from '@/lib/whatsapp';
+import {
+  breadcrumbNode,
+  buildGraph,
+  organizationNode,
+  personNode,
+  schemaIds,
+  serviceNode,
+  webPageNode,
+  websiteNode,
+} from '@/lib/schema';
+
+const path = '/sindico-profissional/';
+const title = 'Síndico profissional em Teresópolis | Íntegra Gestão Condominial';
+const description =
+  'Síndico profissional em Teresópolis: quando contratar, como funciona a sindicatura, como apresentar a proposta à assembleia e como falar com a Íntegra pelo WhatsApp.';
+
+const breadcrumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Síndico profissional', path },
+];
+
+const julio = business.professionals[0];
+const reputation = business.reputation;
+const whatsappUrl = whatsAppUrlFor('sindico');
+
+const reasons = [
+  'A gestão passou a exigir mais dedicação do que o síndico morador consegue oferecer.',
+  'As rotinas administrativas e a prestação de contas estão atrasadas ou pouco claras.',
+  'O conselho tem dificuldade de acompanhar as decisões e os documentos da gestão.',
+  'O condomínio vive um momento de mudança — obra, revisão de contratos ou troca de administradora.',
+  'Moradores pedem mais transparência e um canal de comunicação mais organizado.',
+  'A assembleia decidiu profissionalizar a gestão.',
+];
+
+const contributions = [
+  {
+    title: 'Organização',
+    text: 'Rotinas, documentos e prazos acompanhados de perto, com registro do que foi decidido.',
+  },
+  {
+    title: 'Transparência',
+    text: 'Prestação de contas em formato compreensível e acesso organizado à informação.',
+  },
+  {
+    title: 'Comunicação',
+    text: 'Canal claro com moradores e conselhos, com respostas organizadas e respeitosas.',
+  },
+  {
+    title: 'Patrimônio',
+    text: 'Atenção à conservação e à manutenção do patrimônio coletivo, com decisões responsáveis.',
+  },
+];
+
+const assemblySteps = [
+  'Reúna o que o condomínio precisa: porte, estrutura de pessoal, principais demandas e o momento atual.',
+  'Peça uma proposta com escopo claro — o que está incluído, o que depende do conselho e o que é decidido em assembleia.',
+  'Apresente a proposta ao conselho e à assembleia com escopo e condições à vista, para que a decisão seja comparável.',
+];
+
+const proposalHelp = [
+  'Número aproximado de unidades e estrutura de funcionários.',
+  'Se há administradora contratada e qual é o papel dela hoje.',
+  'Principais demandas do momento: obras, contratos, comunicação, inadimplência.',
+  'Se a gestão atual é de um síndico morador ou de um síndico profissional.',
+  'Expectativa de prazo para o início da gestão.',
+];
+
+const proposalItems = [
+  'Escopo de atuação, item por item, com o que está incluído e o que não está.',
+  'Papel de cada parte: síndico, conselho, administradora e funcionários do condomínio.',
+  'Periodicidade e formato da prestação de contas.',
+  'Rotina de comunicação com moradores e forma de registro das decisões.',
+  'Prazo de vigência do contrato e condições de rescisão.',
+  'Como será feita a passagem de documentos e acessos no início da gestão.',
+];
+
+const jsonLd = buildGraph([
+  organizationNode(),
+  websiteNode(),
+  personNode(julio),
+  webPageNode({ path, name: title, description }),
+  breadcrumbNode(breadcrumbs),
+  serviceNode({
+    path,
+    name: 'Sindicatura profissional',
+    serviceType: 'Sindicatura profissional',
+    description:
+      'Gestão profissional de condomínios por síndico profissional em Teresópolis, RJ.',
+    providerId: schemaIds.organization,
+  }),
+]);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  jsonLd={jsonLd}
+  whatsappContext="sindico"
+>
+  <PageHeader
+    eyebrow="Sindicatura profissional"
+    title="Síndico profissional em Teresópolis"
+    description="Uma gestão conduzida com método, prestação de contas e comunicação clara — para condomínios que decidiram profissionalizar a administração do seu patrimônio."
+    breadcrumbs={breadcrumbs}
+  >
+    <Fragment slot="actions">
+      <ButtonLink
+        href={whatsappUrl}
+        variant="primary"
+        size="lg"
+        external
+        analyticsEvent="whatsapp_cta_click"
+        analyticsContext="page_header"
+      >
+        <Icon icon={MessageCircle} class="size-4" />
+        Solicitar uma proposta
+      </ButtonLink>
+      <a
+        href={reputation.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:underline"
+        {...analyticsAttrs('google_reviews_click', 'page_header')}
+      >
+        <Icon icon={Star} class="size-4 text-accent-text" />
+        {reputation.ratingDisplay} no Google · {reputation.reviewCount} avaliações
+        <span class="sr-only"> (abre em uma nova aba)</span>
+      </a>
+    </Fragment>
+  </PageHeader>
+
+  <section class="py-section">
+    <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="prose-editorial min-w-0 lg:col-span-7">
+        <h2>O que é um síndico profissional</h2>
+        <p>
+          O síndico profissional é o profissional contratado pelo condomínio para exercer a função
+          de síndico. Ele responde pela gestão dentro do que a convenção, o regimento interno, a
+          legislação aplicável e o contrato definem. A diferença em relação ao síndico morador está
+          no método: a gestão passa a ser tratada como atividade profissional, com rotina,
+          organização e prestação de contas.
+        </p>
+
+        <h2>Quando um condomínio pode considerar a contratação</h2>
+        <p>
+          Não existe uma regra única — cada condomínio tem porte, estrutura e momento próprios. Estes
+          são sinais comuns de que vale a pena conversar:
+        </p>
+        <ul>
+          {
+            reasons.map((reason) => (
+              <li>{reason}</li>
+            ))
+          }
+        </ul>
+
+        <h2>Comunicação com moradores e conselhos</h2>
+        <p>
+          Boa parte dos conflitos em condomínios nasce de informação que não circula. Uma gestão
+          profissional organiza a comunicação: define canais, registra decisões e mantém moradores e
+          conselhos informados sobre o que está sendo feito e por quê — inclusive em obras,
+          contratos e reajustes.
+        </p>
+
+        <h2>Preservação do patrimônio</h2>
+        <p>
+          O condomínio é o patrimônio de todos os moradores. Zelar por ele significa acompanhar a
+          manutenção, planejar o que pode ser planejado e tratar cada decisão com responsabilidade,
+          sem improviso e sem adiar o que é importante.
+        </p>
+      </div>
+
+      <aside class="min-w-0 lg:col-span-5">
+        <div class="space-y-6 lg:sticky lg:top-28">
+          <ProfessionalCard professional={julio} />
+
+          <div class="rounded-lg border border-border bg-surface p-6">
+            <h2 class="text-xl font-medium text-foreground">Conversar sobre o seu condomínio</h2>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
+              Conte o momento do condomínio pelo WhatsApp comercial. A Íntegra entende a demanda e
+              apresenta uma proposta com escopo claro.
+            </p>
+            <ButtonLink
+              href={whatsappUrl}
+              variant="primary"
+              size="md"
+              external
+              class="mt-5 w-full"
+              analyticsEvent="whatsapp_cta_click"
+              analyticsContext="sidebar"
+            >
+              <Icon icon={MessageCircle} class="size-4" />
+              Falar com a Íntegra
+            </ButtonLink>
+            <p class="mt-3 text-center text-xs text-muted-foreground">
+              {business.contact.phoneDisplay}
+            </p>
+            <p class="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
+              Conheça também a
+              <a href="/sobre/" class="link-editorial font-medium text-foreground">página sobre a Íntegra</a>
+              e as
+              <a
+                href={reputation.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-editorial font-medium text-foreground"
+                {...analyticsAttrs('google_reviews_click', 'sidebar')}
+              >avaliações no Google<span class="sr-only"> (abre em uma nova aba)</span></a
+              >.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-t border-border py-section">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="O que muda"
+        title="O que uma gestão profissional contribui"
+        description="Profissionalizar a gestão não significa complicar: significa dar previsibilidade ao que precisa ser feito todos os meses."
+      />
+
+      <div class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+        {
+          contributions.map((item, index) => (
+            <div class="border-t border-border pt-6">
+              <span class="font-serif text-lg text-accent-text" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-2 text-xl font-medium text-foreground">{item.title}</h3>
+              <p class="mt-2 max-w-prose text-[0.9375rem] leading-relaxed text-muted-foreground">
+                {item.text}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <PhotoBand
+    eyebrow="Sindicatura profissional"
+    statement="Constância na rotina, clareza nas contas e presença na comunicação."
+    note="Sindicatura profissional em Teresópolis, RJ."
+  />
+
+  <section class="py-section">
+    <div class="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="min-w-0">
+        <p class="eyebrow flex items-center gap-3 text-accent-text">
+          <span class="rule-accent" aria-hidden="true"></span>
+          Decisão em assembleia
+        </p>
+        <h2 class="mt-4 text-h2 text-foreground">
+          Como apresentar a contratação ao conselho e à assembleia
+        </h2>
+        <ol class="mt-8 space-y-4">
+          {
+            assemblySteps.map((step, index) => (
+              <li class="flex items-start gap-4">
+                <span
+                  class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-navy-800 font-serif text-sm text-white"
+                  aria-hidden="true"
+                >
+                  {index + 1}
+                </span>
+                <span class="text-[1.0625rem] leading-relaxed text-foreground">{step}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="min-w-0">
+        <p class="eyebrow flex items-center gap-3 text-accent-text">
+          <span class="rule-accent" aria-hidden="true"></span>
+          Antes da conversa
+        </p>
+        <h2 class="mt-4 text-h2 text-foreground">O que ajuda na hora de pedir uma proposta</h2>
+        <ul class="mt-8 space-y-3">
+          {
+            proposalHelp.map((item) => (
+              <li class="flex items-start gap-3 border-t border-border pt-3 text-[1.0625rem] leading-relaxed text-foreground first:border-t-0 first:pt-0">
+                <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-champagne-500" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 text-sm leading-relaxed text-muted-foreground">
+          Não é obrigatório ter tudo isso em mãos para conversar — são informações que ajudam a
+          Íntegra a entender o condomínio mais rápido.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border py-section">
+    <div class="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="min-w-0">
+        <p class="eyebrow flex items-center gap-3 text-accent-text">
+          <span class="rule-accent" aria-hidden="true"></span>
+          Escopo
+        </p>
+        <h2 class="mt-4 text-h2 text-foreground">O que costuma ser combinado na proposta</h2>
+        <p class="mt-5 max-w-prose text-[1.0625rem] leading-relaxed text-foreground">
+          Antes de qualquer contratação, a proposta escrita é o que vale. De forma geral, é nela que
+          se define:
+        </p>
+        <ul class="mt-6 space-y-3">
+          {
+            proposalItems.map((item) => (
+              <li class="flex items-start gap-3 border-t border-border pt-3 text-[1.0625rem] leading-relaxed text-foreground first:border-t-0 first:pt-0">
+                <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-champagne-500" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 max-w-prose text-sm leading-relaxed text-muted-foreground">
+          O que não estiver escrito não está combinado. A Íntegra apresenta o escopo item por item,
+          para o conselho e a assembleia avaliarem com clareza.
+        </p>
+      </div>
+
+      <div class="min-w-0">
+        <p class="eyebrow flex items-center gap-3 text-accent-text">
+          <span class="rule-accent" aria-hidden="true"></span>
+          Transição e custo
+        </p>
+        <h2 class="mt-4 text-h2 text-foreground">Como funciona a troca de gestão</h2>
+        <p class="mt-5 max-w-prose text-[1.0625rem] leading-relaxed text-foreground">
+          A troca de gestão costuma envolver o levantamento de documentos e contratos, a decisão em
+          assembleia, a passagem de acessos e a comunicação aos moradores. Quando essas etapas são
+          combinadas antes da posse, a transição costuma ser mais rápida e menos conflituosa.
+        </p>
+        <p class="mt-4 max-w-prose text-[1.0625rem] leading-relaxed text-foreground">
+          O valor da contratação, por sua vez, varia conforme o porte do condomínio, o escopo e o
+          momento da gestão — não existe tabela única.
+        </p>
+        <p class="mt-6 max-w-prose text-sm leading-relaxed text-muted-foreground">
+          Escrevemos dois guias práticos sobre esses pontos:
+        </p>
+        <ul class="mt-3 space-y-2">
+          <li>
+            <a href="/guias/troca-de-gestao-condominial/" class="link-editorial font-medium text-navy-800">
+              Como preparar a troca de gestão do condomínio
+            </a>
+          </li>
+          <li>
+            <a href="/guias/quanto-custa-sindico-profissional/" class="link-editorial font-medium text-navy-800">
+              Quanto custa um síndico profissional?
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <StepsSection
+    eyebrow="Como iniciar"
+    title="Do primeiro contato à proposta"
+    class="bg-surface"
+  />
+
+  <FaqSection
+    items={sindicoFaqs}
+    eyebrow="Dúvidas"
+    title="Perguntas frequentes sobre sindicatura profissional"
+  />
+
+  <CtaSection
+    context="sindico"
+    title="Seu condomínio está avaliando a sindicatura profissional?"
+    description="Converse com a Íntegra pelo WhatsApp comercial e entenda como uma gestão profissional pode se encaixar na realidade do seu condomínio."
+  />
+</BaseLayout>

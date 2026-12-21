@@ -1,0 +1,267 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
+
+/*
+ * Tokens semânticos. Os utilitários gerados por `@theme inline` referenciam
+ * estas variáveis em tempo de execução, então um contêiner pode sobrescrevê-las
+ * (ver `.on-dark`) para adaptar todo o tema localmente.
+ */
+:root {
+  --background: #f7f7f5;
+  --surface: #ffffff;
+  --foreground: #101e29;
+  --muted: #eceef0;
+  --muted-foreground: #4c5b67;
+  --primary: #0c2842;
+  --primary-foreground: #ffffff;
+  --secondary: #173b57;
+  --secondary-foreground: #ffffff;
+  --accent: #b49a78;
+  --accent-foreground: #081c30;
+  --border: #dcdfe2;
+  --border-strong: #7e8892;
+  --ring: #9a8163;
+  /* Texto/ornamento de destaque com contraste AA sobre fundo claro. */
+  --accent-text: #7d684e;
+  --success: #1f6b45;
+  --warning: #8a5a00;
+  --error: #a3231f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+  --color-accent-text: var(--accent-text);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-navy-800);
+    color: #ffffff;
+  }
+
+  :where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  img,
+  svg,
+  picture,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Respeita a preferência do usuário por menos movimento. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* ── Layout ─────────────────────────────────────────────────────── */
+  .container-page {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .container-wide {
+    width: 100%;
+    max-width: var(--container-wide);
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .container-prose {
+    width: 100%;
+    max-width: var(--container-content);
+  }
+
+  /* ── Tema escuro local ──────────────────────────────────────────────
+     Sobrescreve os tokens semânticos para que utilitários como
+     `text-foreground`, `text-muted-foreground` e `border-border`
+     se adaptem automaticamente dentro da seção. */
+  .on-dark {
+    --background: #0c2842;
+    --surface: #10314f;
+    --foreground: #f7f7f5;
+    --muted: #12314e;
+    --muted-foreground: #c6ced6;
+    --border: rgb(217 218 221 / 0.22);
+    --border-strong: rgb(217 218 221 / 0.55);
+    --ring: #b49a78;
+    --accent-text: #b49a78;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  /* ── Tipografia editorial ───────────────────────────────────────── */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .link-editorial {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 180ms var(--ease-out-soft);
+  }
+
+  .link-editorial:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* ── Ornamento: linha fina de champanhe ─────────────────────────── */
+  .rule-accent {
+    display: block;
+    width: 2.75rem;
+    height: 1px;
+    background-color: var(--accent-text);
+  }
+
+  /* ── Acessibilidade: link "pular para o conteúdo" ───────────────── */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-navy-800);
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* ── Botão flutuante de WhatsApp ────────────────────────────────────
+     Fica escondido (fora da árvore de acessibilidade e do alcance do
+     toque) enquanto houver um link, botão ou campo sob ele — ver o script
+     em components/layout/WhatsAppFloat.astro. */
+  .float-whatsapp.float-obstrui {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* ── Conteúdo longo (política, textos institucionais) ───────────── */
+  .prose-editorial {
+    max-width: 68ch;
+    color: var(--foreground);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .prose-editorial > * + * {
+    margin-top: 1.15em;
+  }
+
+  .prose-editorial h2 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-top: 2.2em;
+  }
+
+  .prose-editorial h3 {
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin-top: 1.8em;
+  }
+
+  .prose-editorial ul,
+  .prose-editorial ol {
+    padding-left: 1.25rem;
+  }
+
+  .prose-editorial ul {
+    list-style: disc;
+  }
+
+  .prose-editorial ol {
+    list-style: decimal;
+  }
+
+  .prose-editorial li + li {
+    margin-top: 0.5em;
+  }
+
+  .prose-editorial li::marker {
+    color: var(--color-champagne-600);
+  }
+
+  .prose-editorial a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .prose-editorial strong {
+    font-weight: 600;
+  }
+}

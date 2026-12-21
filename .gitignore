@@ -1,0 +1,37 @@
+# Dependências
+node_modules/
+
+# Build
+dist/
+.astro/
+
+# Testes e auditorias
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+
+# Runtime do DsCode (contém configuração local e possíveis segredos)
+.dscode/
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs temporários
+*.log
+test-output.txt
+
+# Credenciais locais de publicação (nunca versionar)
+secret/
+
+# Cópias locais do web.config feitas antes de cada publicação (rollback)
+backups/
+
+# Pacote gerado pelo COMPACTAR.BAT para auditoria externa
+COMPACTADO-INTEGRA.ZIP

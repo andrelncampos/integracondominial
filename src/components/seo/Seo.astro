@@ -1,0 +1,68 @@
+---
+/**
+ * Cabeçalho do documento: charset, viewport, título, descrição, canonical,
+ * Open Graph, Twitter, ícones, manifest e preload das fontes.
+ */
+import interFont from '@/assets/fonts/inter-latin-wght-normal.woff2?url';
+import newsreaderFont from '@/assets/fonts/newsreader-latin-wght-normal.woff2?url';
+import { business } from '@/config/business';
+import { site } from '@/config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  noindex?: boolean;
+  ogImage?: string;
+  ogImageAlt?: string;
+  type?: 'website' | 'article';
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex = false,
+  ogImage = site.ogImage,
+  ogImageAlt = site.ogImageAlt,
+  type = 'website',
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, site.url).href;
+const ogImageUrl = new URL(ogImage, site.url).href;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{!noindex && <link rel="canonical" href={canonical} />}
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+<meta name="author" content={business.name} />
+<meta name="theme-color" content={site.themeColor} />
+
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href={newsreaderFont} as="font" type="font/woff2" crossorigin="anonymous" />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={business.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content={String(site.ogImageWidth)} />
+<meta property="og:image:height" content={String(site.ogImageHeight)} />
+<meta property="og:image:alt" content={ogImageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={ogImageAlt} />

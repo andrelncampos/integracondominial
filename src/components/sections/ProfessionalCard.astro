@@ -1,0 +1,78 @@
+---
+/**
+ * Bloco de apresentação de um profissional.
+ *
+ * O retrato é OPCIONAL: quando `photo` recebe uma imagem real (autorizada),
+ * ela substitui o monograma tipográfico; sem foto, o monograma continua sendo
+ * o fallback elegante. Dimensões e enquadramento recomendados estão em
+ * docs/DESIGN_SYSTEM.md ("Retratos dos profissionais").
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { ArrowUpRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon.astro';
+import type { Professional } from '@/config/business';
+
+interface Props {
+  professional: Professional;
+  /** Retrato profissional real, já autorizado para uso público. */
+  photo?: ImageMetadata;
+}
+
+const { professional, photo } = Astro.props;
+---
+
+<article class="border-t border-border pt-8">
+  <div class="flex items-center gap-4">
+    {
+      photo ? (
+        <Image
+          src={photo}
+          alt={`${professional.name}, ${professional.role.toLowerCase()}`}
+          width={64}
+          height={64}
+          densities={[1, 2]}
+          loading="lazy"
+          decoding="async"
+          class="size-16 shrink-0 rounded-full object-cover ring-1 ring-champagne-500/70"
+        />
+      ) : (
+        <span
+          class="flex size-16 shrink-0 items-center justify-center rounded-full border border-champagne-500/70 bg-navy-800 font-serif text-xl tracking-wide text-champagne-500"
+          aria-hidden="true"
+        >
+          {professional.initials}
+        </span>
+      )
+    }
+    <div>
+      <h3 class="text-h3 text-foreground">{professional.name}</h3>
+      <p class="eyebrow mt-1.5 text-accent-text">{professional.role}</p>
+    </div>
+  </div>
+
+  <p class="mt-5 max-w-prose text-[0.9375rem] leading-relaxed text-muted-foreground">
+    {professional.summary}
+  </p>
+
+  {
+    professional.links.length > 0 && (
+      <ul class="mt-5 space-y-2">
+        {professional.links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-editorial inline-flex items-center gap-1.5 text-sm font-medium text-navy-800"
+            >
+              {link.label}
+              <Icon icon={ArrowUpRight} class="size-4" />
+              <span class="sr-only"> (abre em uma nova aba)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>

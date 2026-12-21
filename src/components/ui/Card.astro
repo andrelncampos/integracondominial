@@ -1,0 +1,21 @@
+---
+import { cn } from '@/lib/utils';
+
+interface Props {
+  class?: string;
+  as?: 'div' | 'article' | 'section' | 'li';
+  interactive?: boolean;
+}
+
+const { class: className, as: Tag = 'div', interactive = false } = Astro.props;
+---
+
+<Tag
+  class={cn(
+    'relative flex flex-col rounded-lg border border-border bg-surface p-6 sm:p-7',
+    interactive && 'transition-shadow duration-200 hover:shadow-soft',
+    className,
+  )}
+>
+  <slot />
+</Tag>

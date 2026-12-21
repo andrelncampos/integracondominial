@@ -1,0 +1,39 @@
+---
+/**
+ * Marca da Íntegra Gestão Condominial: selo oficial (arquivo fornecido em
+ * `src/assets/brand/Logotipo.jpeg`) acompanhado da assinatura tipográfica.
+ *
+ * O arquivo original é quadrado, com fundo azul-marinho; o recorte circular
+ * (`rounded-full`) isola o selo e descarta os cantos do fundo. A imagem é
+ * decorativa (`alt=""`) porque o nome da marca é lido no texto ao lado.
+ */
+import { Image } from 'astro:assets';
+import logo from '@/assets/brand/Logotipo.jpeg';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-2.5 sm:gap-3', className]}>
+  <Image
+    src={logo}
+    alt=""
+    width={48}
+    height={48}
+    densities={[1, 2]}
+    loading="eager"
+    decoding="async"
+    class="size-10 shrink-0 rounded-full sm:size-12"
+  />
+  <span class="inline-flex flex-col leading-none">
+    <span
+      class="font-serif text-[1.3rem] font-medium tracking-[0.14em] text-foreground sm:text-[1.45rem]"
+      >ÍNTEGRA</span
+    >{' '}<span class="eyebrow mt-1.5 text-[0.5625rem] tracking-[0.3em] text-muted-foreground"
+      >Gestão Condominial</span
+    >
+  </span>
+</span>

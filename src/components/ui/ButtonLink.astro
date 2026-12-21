@@ -1,0 +1,46 @@
+---
+import { cn } from '@/lib/utils';
+import { analyticsAttrs, type AnalyticsEvent } from '@/lib/analytics';
+import { buttonVariants, type ButtonVariantProps } from './button-variants';
+
+interface Props {
+  href: string;
+  variant?: ButtonVariantProps['variant'];
+  size?: ButtonVariantProps['size'];
+  class?: string;
+  /** Força abertura em nova aba com as proteções adequadas. */
+  external?: boolean;
+  ariaLabel?: string;
+  /** Evento de conversão opcional (sem custo de JS quando o analytics está desligado). */
+  analyticsEvent?: AnalyticsEvent;
+  analyticsContext?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  class: className,
+  external = false,
+  ariaLabel,
+  analyticsEvent,
+  analyticsContext,
+} = Astro.props;
+
+const isExternal = external || /^https?:\/\//.test(href);
+const target = isExternal ? '_blank' : undefined;
+const rel = isExternal ? 'noopener noreferrer' : undefined;
+const analytics = analyticsEvent ? analyticsAttrs(analyticsEvent, analyticsContext ?? 'unknown') : {};
+---
+
+<a
+  href={href}
+  class={cn(buttonVariants({ variant, size }), className)}
+  target={target}
+  rel={rel}
+  aria-label={ariaLabel}
+  {...analytics}
+>
+  <slot />
+  {isExternal && <span class="sr-only"> (abre em uma nova aba)</span>}
+</a>

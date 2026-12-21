@@ -1,0 +1,106 @@
+---
+/**
+ * Layout dos guias da área editorial.
+ *
+ * Reaproveita o Design System: cabeçalho com breadcrumbs, texto em medida de
+ * leitura (`prose-editorial`), coluna lateral com o contato comercial e links
+ * relacionados, e a faixa final de contato. Sem JavaScript adicional.
+ */
+import { MessageCircle } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import CtaSection from '@/components/sections/CtaSection.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import { business } from '@/config/business';
+import { whatsAppUrlFor, type WhatsAppContext } from '@/lib/whatsapp';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  h1: string;
+  summary: string;
+  breadcrumbs: { name: string; path: string }[];
+  jsonLd: Record<string, unknown>;
+  whatsappContext: WhatsAppContext;
+  related?: { label: string; href: string }[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  h1,
+  summary,
+  breadcrumbs,
+  jsonLd,
+  whatsappContext,
+  related = [],
+} = Astro.props;
+
+const whatsappUrl = whatsAppUrlFor(whatsappContext);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+  whatsappContext={whatsappContext}
+>
+  <PageHeader eyebrow="Guia prático" title={h1} description={summary} breadcrumbs={breadcrumbs} />
+
+  <section class="py-section">
+    <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="prose-editorial min-w-0 lg:col-span-8">
+        <slot />
+      </div>
+
+      <aside class="min-w-0 lg:col-span-4">
+        <div class="space-y-6 lg:sticky lg:top-28">
+          <div class="rounded-lg border border-border bg-surface p-6">
+            <h2 class="text-xl font-medium text-foreground">Falar sobre o seu condomínio</h2>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
+              O WhatsApp comercial é o caminho mais direto para tirar dúvidas e pedir uma proposta.
+            </p>
+            <ButtonLink
+              href={whatsappUrl}
+              variant="primary"
+              size="md"
+              external
+              class="mt-5 w-full"
+              analyticsEvent="whatsapp_cta_click"
+              analyticsContext="guide_sidebar"
+            >
+              <Icon icon={MessageCircle} class="size-4" />
+              Falar no WhatsApp
+            </ButtonLink>
+            <p class="mt-3 text-center text-xs text-muted-foreground">
+              {business.contact.phoneDisplay}
+            </p>
+          </div>
+
+          {
+            related.length > 0 && (
+              <nav aria-label="Links relacionados" class="rounded-lg border border-border bg-surface p-6">
+                <h2 class="eyebrow text-muted-foreground">Continue lendo</h2>
+                <ul class="mt-4 space-y-3">
+                  {related.map((item) => (
+                    <li>
+                      <a href={item.href} class="link-editorial text-sm font-medium text-foreground">
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaSection context={whatsappContext} />
+</BaseLayout>

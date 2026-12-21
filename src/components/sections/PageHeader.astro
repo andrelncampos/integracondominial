@@ -1,0 +1,39 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  breadcrumbs: { name: string; path: string }[];
+}
+
+const { eyebrow, title, description, breadcrumbs } = Astro.props;
+---
+
+<header class="border-b border-border bg-surface">
+  <div class="container-page pt-8 pb-12 sm:pt-10 sm:pb-16">
+    <Breadcrumbs items={breadcrumbs} />
+
+    {
+      eyebrow && (
+        <p class="eyebrow mt-8 flex items-center gap-3 text-accent-text">
+          <span class="rule-accent" aria-hidden="true" />
+          {eyebrow}
+        </p>
+      )
+    }
+
+    <h1 class="mt-4 max-w-3xl text-h1 text-foreground">{title}</h1>
+
+    {description && <p class="mt-5 max-w-2xl text-lead text-muted-foreground">{description}</p>}
+
+    {
+      Astro.slots.has('actions') && (
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <slot name="actions" />
+        </div>
+      )
+    }
+  </div>
+</header>

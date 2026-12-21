@@ -1,0 +1,133 @@
+---
+import { AtSign, Briefcase, MapPin, MessageCircle, Phone } from 'lucide-react';
+import Logo from './Logo.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { business } from '@/config/business';
+import { site } from '@/config/site';
+import { phoneHref, whatsAppUrlFor } from '@/lib/whatsapp';
+
+const year = new Date().getFullYear();
+const whatsappUrl = whatsAppUrlFor('home');
+
+const serviceLinks = [
+  { label: 'Síndico profissional', href: '/sindico-profissional/' },
+  { label: 'Conselheira profissional', href: '/conselheira-profissional/' },
+  { label: 'Guias práticos', href: '/guias/' },
+  { label: 'Sobre a Íntegra', href: '/sobre/' },
+  { label: 'Contato', href: '/contato/' },
+];
+
+const contactLinks = [
+  {
+    label: 'WhatsApp comercial',
+    href: whatsappUrl,
+    icon: MessageCircle,
+    external: true,
+    analyticsEvent: 'whatsapp_cta_click',
+  },
+  { label: business.contact.phoneDisplay, href: phoneHref, icon: Phone, external: false },
+  {
+    label: 'Instagram',
+    href: business.social.instagram.url,
+    icon: AtSign,
+    external: true,
+    analyticsEvent: 'instagram_click',
+  },
+  { label: 'LinkedIn de Júlio Rebello', href: business.social.linkedin.url, icon: Briefcase, external: true },
+  {
+    label: 'Perfil no Google',
+    href: business.social.googleProfile.url,
+    icon: MapPin,
+    external: true,
+    analyticsEvent: 'google_reviews_click',
+  },
+];
+---
+
+<footer class="on-dark border-t border-border">
+  <div class="container-wide pt-14 pb-24 sm:pb-16">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-4">
+        <Logo />
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
+          Gestão profissional de condomínios em {business.location.city}, {business.location.stateCode},
+          orientada pela integridade, pela transparência e pelo compromisso com o patrimônio coletivo.
+        </p>
+      </div>
+
+      <nav class="lg:col-span-3" aria-label="Navegação do rodapé">
+        <h2 class="eyebrow text-muted-foreground">Navegação</h2>
+        <ul class="mt-4 space-y-2.5">
+          {
+            site.nav.map((item) => (
+              <li>
+                <a href={item.href} class="link-editorial text-sm text-foreground">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav class="lg:col-span-2" aria-label="Serviços e páginas institucionais">
+        <h2 class="eyebrow text-muted-foreground">Serviços</h2>
+        <ul class="mt-4 space-y-2.5">
+          {
+            serviceLinks.map((item) => (
+              <li>
+                <a href={item.href} class="link-editorial text-sm text-foreground">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="lg:col-span-3">
+        <h2 class="eyebrow text-muted-foreground">Contato</h2>
+        <ul class="mt-4 space-y-2.5">
+          {
+            contactLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="link-editorial inline-flex items-center gap-2 text-sm text-foreground"
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  data-analytics-event={item.analyticsEvent}
+                  data-analytics-context={item.analyticsEvent ? 'footer' : undefined}
+                >
+                  <Icon icon={item.icon} class="size-4 text-champagne-500" />
+                  {item.label}
+                  {item.external && <span class="sr-only"> (abre em uma nova aba)</span>}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
+          Atendimento em {business.location.serviceAreaLabel}.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} {business.name} · {business.location.city}, {business.location.stateCode}</p>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+        {
+          site.legalNav.map((item) => (
+            <li>
+              <a href={item.href} class="link-editorial">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

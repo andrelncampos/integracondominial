@@ -1,0 +1,117 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/sections/Hero.astro';
+import ServicesSection from '@/components/sections/ServicesSection.astro';
+import PhotoBand from '@/components/sections/PhotoBand.astro';
+import ProfessionalsSection from '@/components/sections/ProfessionalsSection.astro';
+import ReputationSection from '@/components/sections/ReputationSection.astro';
+import ValuesSection from '@/components/sections/ValuesSection.astro';
+import StepsSection from '@/components/sections/StepsSection.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import CtaSection from '@/components/sections/CtaSection.astro';
+import { site } from '@/config/site';
+import { homeFaqs } from '@/content/faqs';
+import { guides } from '@/content/guias';
+import {
+  buildGraph,
+  organizationNode,
+  personNodes,
+  schemaIds,
+  serviceNode,
+  webPageNode,
+  websiteNode,
+} from '@/lib/schema';
+
+const title = site.defaultTitle;
+const description = site.description;
+
+const jsonLd = buildGraph([
+  organizationNode(),
+  websiteNode(),
+  ...personNodes(),
+  webPageNode({ path: '/', name: title, description }),
+  serviceNode({
+    path: '/sindico-profissional/',
+    name: 'Sindicatura profissional',
+    serviceType: 'Sindicatura profissional',
+    description:
+      'Gestão profissional de condomínios por síndico profissional em Teresópolis, RJ.',
+    providerId: schemaIds.organization,
+  }),
+  serviceNode({
+    path: '/conselheira-profissional/',
+    name: 'Conselheira profissional',
+    serviceType: 'Conselheira profissional',
+    description:
+      'Atuação de conselheira profissional junto à governança de condomínios em Teresópolis, RJ.',
+    providerId: schemaIds.rosana,
+  }),
+]);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/"
+  jsonLd={jsonLd}
+  whatsappContext="home"
+>
+  <Hero />
+  <ServicesSection />
+  <PhotoBand
+    eyebrow="Como trabalhamos"
+    statement="Rotina, prestação de contas e comunicação clara — todos os meses."
+    note="Sindicatura profissional e atuação de conselheira profissional em Teresópolis, RJ."
+  />
+  <ProfessionalsSection />
+  <ReputationSection />
+  <ValuesSection />
+  <StepsSection />
+  <section class="border-t border-border py-section" aria-labelledby="guias-titulo">
+    <div class="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="min-w-0 lg:col-span-4">
+        <p class="eyebrow flex items-center gap-3 text-accent-text">
+          <span class="rule-accent" aria-hidden="true"></span>
+          Guias práticos
+        </p>
+        <h2 id="guias-titulo" class="mt-4 text-h2 text-foreground">
+          Conteúdo para decidir com calma
+        </h2>
+        <p class="mt-5 text-lead text-muted-foreground">
+          Dois guias que respondem às dúvidas mais comuns de quem está avaliando a contratação de um
+          síndico profissional.
+        </p>
+      </div>
+
+      <div class="min-w-0 lg:col-span-8">
+        <ul class="border-t border-border">
+          {
+            guides.map((guide) => (
+              <li class="border-b border-border">
+                <a href={guide.path} class="group block py-6">
+                  <span class="block font-serif text-h3 text-foreground transition-colors group-hover:text-navy-700">
+                    {guide.h1}
+                  </span>
+                  <span class="mt-2 block max-w-prose text-[0.9375rem] leading-relaxed text-muted-foreground">
+                    {guide.summary}
+                  </span>
+                  <span class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-navy-800">
+                    Ler o guia
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    items={homeFaqs}
+    eyebrow="Dúvidas frequentes"
+    title="Perguntas frequentes sobre gestão condominial"
+    description="Respostas diretas para as dúvidas mais comuns de quem está avaliando a contratação de uma gestão profissional."
+  />
+  <CtaSection />
+</BaseLayout>

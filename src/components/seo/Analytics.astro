@@ -1,0 +1,55 @@
+---
+/**
+ * Google Analytics 4 — OPCIONAL e DESABILITADO por padrão.
+ *
+ * Só renderiza scripts quando `site.analytics.enabled` é verdadeiro, o que
+ * exige PUBLIC_ANALYTICS_ENABLED=true E um identificador GA4 válido
+ * (ver src/config/site.ts). Sem isso, nenhum script de terceiros é carregado.
+ *
+ * Quando habilitado, envia apenas eventos semânticos de conversão com o
+ * contexto do componente e o caminho da página. Nunca envia dados pessoais,
+ * conteúdo de mensagens ou campos digitados.
+ */
+import { site } from '@/config/site';
+
+const { enabled, measurementId } = site.analytics;
+
+const eventScript = `
+(function () {
+  function send(name, context) {
+    if (typeof window.gtag !== 'function' || !name) return;
+    window.gtag('event', name, {
+      event_category: 'cta',
+      context: context || 'unknown',
+      page_path: window.location.pathname
+    });
+  }
+  document.addEventListener('click', function (event) {
+    var target = event.target instanceof Element ? event.target.closest('[data-analytics-event]') : null;
+    if (!target) return;
+    send(target.getAttribute('data-analytics-event'), target.getAttribute('data-analytics-context'));
+  });
+  window.addEventListener('integra:analytics', function (event) {
+    var detail = event.detail || {};
+    send(detail.event, detail.context);
+  });
+})();
+`;
+---
+
+{
+  enabled && (
+    <>
+      <script
+        is:inline
+        async
+        src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
+      />
+      <script
+        is:inline
+        set:html={`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${measurementId}', { anonymize_ip: true });`}
+      />
+      <script is:inline set:html={eventScript} />
+    </>
+  )
+}

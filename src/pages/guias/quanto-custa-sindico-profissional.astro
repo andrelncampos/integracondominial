@@ -1,0 +1,176 @@
+---
+/**
+ * Guia: quanto custa um síndico profissional.
+ *
+ * Intenção de busca informacional e comercial ("quanto custa"), distinta da
+ * página comercial de sindicatura (que trata da contratação em si). Sem preços
+ * inventados: explica os fatores que influenciam o valor e como comparar
+ * propostas.
+ */
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import { guides } from '@/content/guias';
+import {
+  breadcrumbNode,
+  buildGraph,
+  organizationNode,
+  webPageNode,
+  websiteNode,
+} from '@/lib/schema';
+
+const guide = guides.find((item) => item.slug === 'quanto-custa-sindico-profissional')!;
+const { path, title, description, h1, summary } = guide;
+
+const breadcrumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Guias', path: '/guias/' },
+  { name: h1, path },
+];
+
+const jsonLd = buildGraph([
+  organizationNode(),
+  websiteNode(),
+  webPageNode({ path, name: title, description }),
+  breadcrumbNode(breadcrumbs),
+]);
+
+const related = [
+  { label: 'Síndico profissional em Teresópolis', href: '/sindico-profissional/' },
+  { label: 'Como preparar a troca de gestão do condomínio', href: '/guias/troca-de-gestao-condominial/' },
+  { label: 'Todos os guias', href: '/guias/' },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  h1={h1}
+  summary={summary}
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+  whatsappContext="sindico"
+  related={related}
+>
+  <h2>Não existe um preço único</h2>
+  <p>
+    O valor de um síndico profissional não sai de uma tabela única. Cada condomínio tem porte,
+    estrutura e momento próprios, e cada profissional organiza o escopo de forma diferente. Por
+    isso, o número que aparece na proposta só faz sentido junto com a descrição do que está
+    incluído nele.
+  </p>
+  <p>
+    Se você receber um valor sem escopo escrito, vale pedir o detalhamento antes de comparar com
+    outra proposta. Comparar números soltos costuma levar a decisões ruins — para os dois lados.
+  </p>
+
+  <h2>O que costuma influenciar o valor</h2>
+  <p>
+    De forma geral, estes são os fatores que mais pesam na composição de uma proposta de
+    sindicatura profissional:
+  </p>
+  <ul>
+    <li>
+      <strong>Porte e complexidade do condomínio:</strong> número de unidades, áreas comuns,
+      equipamentos e sistemas que precisam de acompanhamento.
+    </li>
+    <li>
+      <strong>Estrutura de pessoal:</strong> quantidade de funcionários, escala de trabalho e
+      contratos vigentes.
+    </li>
+    <li>
+      <strong>Momento da gestão:</strong> troca recente, obras em andamento, contratos em revisão
+      ou rotinas atrasadas aumentam o esforço inicial.
+    </li>
+    <li>
+      <strong>Escopo contratado:</strong> o que o síndico assume, o que fica com o conselho e o que
+      permanece com a administradora.
+    </li>
+    <li>
+      <strong>Presença e disponibilidade:</strong> frequência de visitas ao condomínio, atendimento
+      a moradores e participação em assembleias.
+    </li>
+    <li>
+      <strong>Responsabilidades assumidas em contrato:</strong> quanto maior o escopo, maior a
+      estrutura necessária para sustentá-lo.
+    </li>
+  </ul>
+
+  <h2>O que costuma estar incluído na proposta</h2>
+  <p>
+    Em geral, uma proposta de sindicatura profissional descreve as frentes que o síndico conduz:
+    rotinas administrativas, acompanhamento de contratos e fornecedores, prestação de contas,
+    comunicação com moradores e conselho, condução de assembleias e representação do condomínio.
+  </p>
+  <p>
+    O que varia bastante é a profundidade de cada frente. Frequência de visitas, formato da
+    prestação de contas, canal de atendimento a moradores e apoio administrativo podem estar
+    incluídos, incluídos em parte ou fora do escopo.
+  </p>
+  <p>
+    Uma regra prática: o que não estiver escrito na proposta não está combinado. Por isso a Íntegra
+    descreve o escopo item por item na proposta que apresenta ao conselho e à assembleia.
+  </p>
+
+  <h2>Formas de contratação mais comuns</h2>
+  <p>
+    No mercado, é comum encontrar duas formas de remuneração: um valor fixo mensal, definido em
+    contrato, ou um percentual calculado sobre a arrecadação do condomínio. Também existem
+    contratações pontuais, para um escopo específico — apoiar uma troca de gestão ou organizar
+    contas atrasadas, por exemplo.
+  </p>
+  <p>
+    A forma escolhida e o valor são definidos em assembleia, devem respeitar a convenção do
+    condomínio e a legislação aplicável, e precisam estar descritos no contrato. A Íntegra não
+    trabalha com tabela fixa: a proposta é montada depois da conversa inicial, com o escopo
+    descrito de forma clara.
+  </p>
+
+  <h2>Como comparar propostas</h2>
+  <p>
+    Ao colocar duas ou três propostas lado a lado, vale olhar para os mesmos pontos em todas elas:
+  </p>
+  <ul>
+    <li>Escopo escrito, item por item, com o que está incluído e o que não está.</li>
+    <li>Papel de cada parte: síndico, conselho, administradora e funcionários do condomínio.</li>
+    <li>Periodicidade e formato da prestação de contas — o que o conselho recebe e quando.</li>
+    <li>Rotina de comunicação com moradores e forma de registro das decisões.</li>
+    <li>Prazo de vigência do contrato e condições de rescisão.</li>
+    <li>Como será feita a passagem de documentos e acessos no início da gestão.</li>
+    <li>
+      Se existem custos além do valor mensal: deslocamento, apoio administrativo ou despesas com
+      assembleias.
+    </li>
+  </ul>
+
+  <h2>O que ajuda a pedir uma proposta</h2>
+  <p>
+    Você não precisa ter tudo organizado para iniciar uma conversa. Mas estas informações ajudam a
+    entender o condomínio mais rápido e a montar uma proposta mais próxima da realidade:
+  </p>
+  <ul>
+    <li>Número aproximado de unidades e estrutura de funcionários.</li>
+    <li>Se há administradora contratada e qual é o papel dela hoje.</li>
+    <li>Principais demandas do momento: obras, contratos, comunicação, inadimplência.</li>
+    <li>Se a gestão atual é de um síndico morador ou de um síndico profissional.</li>
+    <li>Expectativa de prazo para o início da gestão.</li>
+  </ul>
+
+  <h2>Próximos passos</h2>
+  <p>
+    Se o seu condomínio está avaliando a contratação, conheça a
+    <a href="/sindico-profissional/">sindicatura profissional da Íntegra</a>. Se a decisão envolver
+    troca de gestão, veja também o guia de
+    <a href="/guias/troca-de-gestao-condominial/">como preparar a troca de gestão do condomínio</a>.
+  </p>
+  <p>
+    Para conversar sobre o seu caso, o WhatsApp comercial da Íntegra está aberto — sem formulário e
+    sem compromisso.
+  </p>
+  <p>
+    <em>
+      Este guia é conteúdo informativo e não constitui proposta comercial nem orientação jurídica
+      individualizada. Valores e condições são definidos em contrato, depois de conversa com o
+      condomínio.
+    </em>
+  </p>
+</GuideLayout>

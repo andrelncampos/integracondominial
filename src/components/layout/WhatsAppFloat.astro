@@ -1,0 +1,83 @@
+---
+/**
+ * Acesso persistente e discreto ao WhatsApp em telas pequenas.
+ * Não substitui os CTAs do conteúdo — apenas mantém o canal comercial à mão.
+ *
+ * O botão é fixo e, por isso, poderia cobrir um link ou controle que passe por
+ * baixo dele durante a rolagem. Um script inline mínimo (sem dependências)
+ * esconde o botão sempre que há um elemento interativo sob ele: assim nenhum
+ * link, botão ou campo fica inacessível. Fora dessa condição, a aparência e a
+ * posição são as mesmas.
+ */
+import { MessageCircle } from 'lucide-react';
+import Icon from '@/components/ui/Icon.astro';
+import { whatsAppUrlFor, type WhatsAppContext } from '@/lib/whatsapp';
+
+interface Props {
+  context?: WhatsAppContext;
+}
+
+const { context = 'home' } = Astro.props;
+const href = whatsAppUrlFor(context);
+---
+
+<a
+  id="whatsapp-float"
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="float-whatsapp fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 inline-flex size-13 items-center justify-center rounded-full bg-navy-800 text-white shadow-lift ring-1 ring-white/25 transition-[opacity,transform] duration-200 hover:scale-105 active:scale-95 md:hidden"
+  aria-label="Falar com a Íntegra Gestão Condominial no WhatsApp"
+  title="WhatsApp comercial"
+  data-analytics-event="whatsapp_cta_click"
+  data-analytics-context="float"
+>
+  <Icon icon={MessageCircle} class="size-6" />
+</a>
+
+<script is:inline>
+  (function () {
+    var botao = document.getElementById('whatsapp-float');
+    if (!botao) return;
+
+    var INTERATIVOS = 'a[href], button, summary, input, textarea, select, label';
+    var agendado = false;
+
+    function avaliar() {
+      agendado = false;
+      var caixa = botao.getBoundingClientRect();
+      if (caixa.width === 0 || caixa.height === 0) return;
+
+      var obstrui = false;
+      var lista = document.querySelectorAll(INTERATIVOS);
+      for (var i = 0; i < lista.length; i++) {
+        var el = lista[i];
+        if (el === botao || botao.contains(el)) continue;
+        var r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        if (r.bottom < 0 || r.top > window.innerHeight) continue;
+        if (r.left < caixa.right && r.right > caixa.left && r.top < caixa.bottom && r.bottom > caixa.top) {
+          obstrui = true;
+          break;
+        }
+      }
+      botao.classList.toggle('float-obstrui', obstrui);
+    }
+
+    function agendar() {
+      if (agendado) return;
+      agendado = true;
+      window.requestAnimationFrame(avaliar);
+    }
+
+    window.addEventListener('scroll', agendar, { passive: true });
+    window.addEventListener('resize', agendar);
+    window.addEventListener('load', agendar);
+    // Mudanças de layout (imagem que carrega, fonte que troca) podem mover um
+    // controle para baixo do botão sem rolagem: o observador reavalia.
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(agendar).observe(document.body);
+    }
+    agendar();
+  })();
+</script>

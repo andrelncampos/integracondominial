@@ -1,0 +1,38 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import { steps } from '@/content/steps';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  class?: string;
+}
+
+const {
+  eyebrow = 'Como começamos',
+  title = 'Três passos para iniciar uma conversa',
+  description = 'Sem burocracia: a primeira conversa serve para entender o condomínio e avaliar se faz sentido avançar.',
+  class: className,
+} = Astro.props;
+---
+
+<section class:list={['border-t border-border py-section', className]}>
+  <div class="container-page">
+    <SectionHeader eyebrow={eyebrow} title={title} description={description} />
+
+    <ol class="mt-12 grid gap-8 md:grid-cols-3">
+      {
+        steps.map((step, index) => (
+          <li class="border-t-2 border-champagne-500 pt-6">
+            <span class="eyebrow text-accent-text">Etapa {index + 1}</span>
+            <h3 class="mt-2 text-xl font-medium text-foreground">{step.title}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
+              {step.description}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

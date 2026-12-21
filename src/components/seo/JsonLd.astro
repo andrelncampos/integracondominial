@@ -1,0 +1,14 @@
+---
+/**
+ * Bloco JSON-LD. O conteúdo é serializado a partir de objetos do projeto
+ * (nunca de entrada do usuário) e tem `<` escapado para não fechar o script.
+ */
+interface Props {
+  data: Record<string, unknown>;
+}
+
+const { data } = Astro.props;
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

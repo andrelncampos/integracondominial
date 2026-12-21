@@ -1,0 +1,144 @@
+---
+/**
+ * Guia: como preparar a troca de gestão do condomínio.
+ *
+ * Intenção própria (transição de gestão), não coberta pelas páginas
+ * comerciais. Descreve orientação geral do mercado sem atribuir à Íntegra
+ * procedimentos, prazos ou garantias não confirmados.
+ */
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import { guides } from '@/content/guias';
+import {
+  breadcrumbNode,
+  buildGraph,
+  organizationNode,
+  webPageNode,
+  websiteNode,
+} from '@/lib/schema';
+
+const guide = guides.find((item) => item.slug === 'troca-de-gestao-condominial')!;
+const { path, title, description, h1, summary } = guide;
+
+const breadcrumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Guias', path: '/guias/' },
+  { name: h1, path },
+];
+
+const jsonLd = buildGraph([
+  organizationNode(),
+  websiteNode(),
+  webPageNode({ path, name: title, description }),
+  breadcrumbNode(breadcrumbs),
+]);
+
+const related = [
+  { label: 'Síndico profissional em Teresópolis', href: '/sindico-profissional/' },
+  { label: 'Quanto custa um síndico profissional?', href: '/guias/quanto-custa-sindico-profissional/' },
+  { label: 'Todos os guias', href: '/guias/' },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  h1={h1}
+  summary={summary}
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+  whatsappContext="sindico"
+  related={related}
+>
+  <h2>A decisão é da assembleia</h2>
+  <p>
+    A troca da gestão do condomínio começa com uma decisão coletiva. De forma geral, é a assembleia
+    que aprova a contratação de um síndico profissional, define a remuneração e estabelece o prazo
+    do mandato, respeitando a convenção e a legislação aplicável. Por isso, boa parte do trabalho
+    de transição acontece antes mesmo da posse.
+  </p>
+
+  <h2>Antes da assembleia: o que levantar</h2>
+  <p>
+    Quanto mais organizada a informação, mais rápida e menos conflituosa a transição. Vale reunir,
+    se possível:
+  </p>
+  <ul>
+    <li>Convenção e regimento interno em vigor.</li>
+    <li>Atas das últimas assembleias e o livro de atas.</li>
+    <li>
+      Contratos vigentes: administradora, portaria, limpeza, manutenção de elevadores, seguros e
+      fornecedores.
+    </li>
+    <li>Contratos de trabalho e escala dos funcionários do condomínio.</li>
+    <li>Balancetes, extratos e a última prestação de contas aprovada.</li>
+    <li>Processos administrativos ou judiciais em andamento, se houver.</li>
+    <li>Senhas e acessos de sistemas: administradora, bancos, portais e e-mail institucional.</li>
+    <li>Relação de chaves, equipamentos e bens de uso coletivo.</li>
+  </ul>
+
+  <h2>O que a assembleia precisa definir</h2>
+  <ul>
+    <li>O escopo da gestão e o papel de cada parte: síndico, conselho e administradora.</li>
+    <li>A data de início e a forma da transição.</li>
+    <li>A remuneração e as condições contratuais.</li>
+    <li>Quem responde pela comunicação aos moradores durante a troca.</li>
+  </ul>
+
+  <h2>A passagem de documentos e acessos</h2>
+  <p>
+    A transição funciona melhor quando tem data marcada e uma lista combinada. De forma geral, ela
+    envolve:
+  </p>
+  <ul>
+    <li>Transferência de documentos, arquivos e senhas, com conferência item por item.</li>
+    <li>Regularização de acessos bancários e sistemas, conforme as exigências de cada instituição.</li>
+    <li>
+      Atualização dos contratos e cadastros que indicam o síndico como representante do condomínio.
+    </li>
+    <li>Registro do que foi recebido, com data e responsável.</li>
+  </ul>
+
+  <h2>Comunicação com moradores, conselho e administradora</h2>
+  <p>
+    Ruído na comunicação é o que mais atrapalha uma troca de gestão. Vale combinar, antes da posse,
+    como os moradores serão avisados, qual será o canal para dúvidas e como o conselho acompanhará
+    a transição.
+  </p>
+  <p>
+    Com a administradora, o ponto principal é deixar claro o que cada parte faz: a administradora
+    costuma responder pelos serviços administrativos previstos em contrato, enquanto o síndico
+    profissional responde pela gestão do condomínio. As duas funções podem ser complementares — e o
+    limite entre elas precisa estar escrito.
+  </p>
+
+  <h2>Os primeiros meses da nova gestão</h2>
+  <p>
+    Os primeiros meses costumam ser de reconhecimento: entender contratos, conferir contas,
+    identificar pendências e organizar rotinas. É normal que a nova gestão precise de um tempo para
+    ajustar o que herdou. O que se espera de uma gestão profissional é método, registro e clareza
+    sobre prioridades.
+  </p>
+  <p>
+    Não existe prazo único para essa fase: ela depende do porte do condomínio e do estado em que a
+    gestão anterior deixou as coisas.
+  </p>
+
+  <h2>Próximos passos</h2>
+  <p>
+    Entenda o que uma <a href="/sindico-profissional/">gestão profissional contribui</a> e veja
+    também o guia sobre <a href="/guias/quanto-custa-sindico-profissional/">quanto custa um síndico
+    profissional</a>.
+  </p>
+  <p>
+    Se o seu condomínio já está avaliando a troca, o WhatsApp comercial da Íntegra é o caminho mais
+    direto para conversar sobre o caso.
+  </p>
+  <p>
+    <em>
+      Este guia é conteúdo informativo e não constitui orientação jurídica individualizada. Cada
+      condomínio tem regras próprias na convenção e no regimento, que devem ser consultadas antes
+      de decidir.
+    </em>
+  </p>
+</GuideLayout>
